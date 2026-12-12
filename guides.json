@@ -1,12 +1,20 @@
 {
   "site": {
-    "title": "Her Guide Library",
+    "title": "Katie's Guide Library",
     "tagline": "little guides, made with love",
     "from": "Xavier"
   },
   "categories": [
-    { "id": "gadgets", "name": "Gadgets & tech", "icon": "speaker" },
-    { "id": "beauty", "name": "Hair & beauty", "icon": "sparkle" }
+    {
+      "id": "gadgets",
+      "name": "Gadgets & tech",
+      "icon": "speaker"
+    },
+    {
+      "id": "beauty",
+      "name": "Hair & beauty",
+      "icon": "sparkle"
+    }
   ],
   "guides": [
     {
