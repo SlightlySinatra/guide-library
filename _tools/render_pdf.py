@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 src, out = sys.argv[1], sys.argv[2]
 footer = """
 <div style="width:100%;font-size:8px;font-family:sans-serif;color:#D6457A;text-align:center;padding-bottom:6px;">
-  &#9829; Ditoo Pro User Guide &middot; <span class="pageNumber"></span> &#9829;
+  &#9829; {title} &middot; <span class="pageNumber"></span> &#9829;
 </div>"""
 with sync_playwright() as p:
     import os, shutil
@@ -16,6 +16,8 @@ with sync_playwright() as p:
     pg = b.new_page()
     pg.goto("file://" + src, wait_until="networkidle")
     pg.evaluate("document.fonts.ready")
+    import html as _h
+    footer = footer.replace("{title}", _h.escape(pg.title()))
     pg.pdf(path=out, format="Letter", print_background=True, prefer_css_page_size=True,
            display_header_footer=True, header_template="<div></div>", footer_template=footer)
     b.close()
