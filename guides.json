@@ -16,6 +16,11 @@
       "icon": "sparkle"
     },
     {
+      "id": "fitness",
+      "name": "Fitness & workouts",
+      "icon": "dumbbell"
+    },
+    {
       "id": "school",
       "name": "School & nursing",
       "icon": "book"
@@ -45,6 +50,22 @@
         "galen",
         "alamo colleges",
         "registration"
+      ]
+    },
+    {
+      "id": "pelvic-reset-split",
+      "title": "Pelvic Reset Split",
+      "summary": "A five-day workout split plus a daily 10-minute routine to even out the hips, with a drawing for every exercise.",
+      "category": "fitness",
+      "file": "guides/pelvic-reset-split.pdf",
+      "thumb": "thumbs/pelvic-reset-split.png",
+      "pages": 9,
+      "added": "2026-12-12",
+      "tags": [
+        "workout",
+        "pelvic tilt",
+        "glutes",
+        "core"
       ]
     }
   ]

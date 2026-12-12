@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pelvic Reset Split</title>
+<style>
+@font-face { font-family: "Fredoka"; font-weight: 400; src: url("../fonts/fredoka-latin-400-normal.woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 500; src: url("../fonts/fredoka-latin-500-normal.woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 600; src: url("../fonts/fredoka-latin-600-normal.woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 700; src: url("../fonts/fredoka-latin-700-normal.woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400; src: url("../fonts/nunito-latin-400-normal.woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; src: url("../fonts/nunito-latin-700-normal.woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 800; src: url("../fonts/nunito-latin-800-normal.woff2"); }
+@font-face { font-family: "Pixel"; font-weight: 400; src: url("../fonts/press-start-2p-latin-400-normal.woff2"); }
+
+:root {
+  --bg: #FFF4F8;
+  --blush: #FFE3EE;
+  --petal: #FFC8DD;
+  --rose: #F48FB1;
+  --berry: #D6457A;
+  --plum: #6B2D4A;
+  --mint: #BFEBDD;
+  --mint-dk: #5FB59C;
+  --ink: #4A2A3A;
+}
+@page { size: Letter; margin: 0.5in 0.6in 0.6in 0.6in; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Nunito", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.42;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 9.85in;
+  page-break-after: always;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle, #ffffff 2.2px, transparent 2.6px) 0 0 / 22px 22px,
+    linear-gradient(160deg, #FFD6E6 0%, #FFC1D9 55%, #FFB0CE 100%);
+  padding: 0.55in 0.5in 0.45in;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cover .tag {
+  display: inline-block;
+  font-family: "Pixel"; font-size: 8pt; letter-spacing: 1px;
+  color: var(--berry); background: #fff;
+  padding: 9px 14px 8px; border-radius: 999px;
+  border: 2px dashed var(--rose);
+}
+.cover h1 {
+  font-family: "Fredoka"; font-weight: 700;
+  font-size: 50pt; line-height: 1.0;
+  color: var(--plum);
+  margin: 22px 0 6px;
+  text-shadow: 3px 3px 0 #fff;
+}
+.cover .sub {
+  font-family: "Fredoka"; font-weight: 500; font-size: 17pt;
+  color: var(--berry); margin: 0 0 22px;
+}
+.photo-frame {
+  display: inline-block;
+  background: #fff;
+  padding: 12px 12px 30px;
+  border-radius: 22px;
+  box-shadow: 0 10px 0 var(--rose);
+  transform: rotate(-2deg);
+}
+.photo-frame img { width: 3.6in; border-radius: 14px; display: block; }
+.photo-frame .cap { font-family: "Fredoka"; font-weight: 500; color: var(--berry); font-size: 11pt; margin-top: 8px; }
+.cover .meta {
+  margin-top: 30px;
+  font-family: "Fredoka"; font-weight: 500; font-size: 11pt; color: var(--plum);
+}
+.cover .meta span {
+  display: inline-block; background: rgba(255,255,255,.85);
+  border-radius: 999px; padding: 5px 14px; margin: 0 4px;
+}
+.cover .px { position: absolute; }
+
+/* ---------- Pixel hearts ---------- */
+.heart { display: inline-block; vertical-align: middle; }
+
+/* ---------- Sections ---------- */
+h2 {
+  font-family: "Fredoka"; font-weight: 600;
+  font-size: 19pt; color: var(--plum);
+  margin: 0 0 4px;
+  display: flex; align-items: center; gap: 10px;
+}
+h2 .num {
+  font-family: "Pixel"; font-size: 10pt; color: #fff;
+  background: var(--berry); border-radius: 10px;
+  padding: 8px 9px 6px; line-height: 1;
+}
+h3 {
+  font-family: "Fredoka"; font-weight: 600; font-size: 12.5pt;
+  color: var(--berry); margin: 12px 0 4px;
+}
+.lead { font-size: 10.5pt; margin: 4px 0 10px; }
+section { margin-bottom: 18px; }
+section.break { page-break-before: always; }
+.wavy {
+  height: 10px; margin: 0 0 10px;
+  background: radial-gradient(circle at 6px 0, transparent 5px, var(--petal) 5.5px, var(--petal) 7px, transparent 7.5px) 0 0 / 12px 10px repeat-x;
+}
+
+/* ---------- Tables ---------- */
+table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  border: 2px solid var(--petal); border-radius: 16px; overflow: hidden;
+  font-size: 9.5pt; margin: 4px 0 8px;
+  page-break-inside: avoid;
+}
+thead th {
+  background: var(--rose); color: #fff;
+  font-family: "Fredoka"; font-weight: 600; font-size: 10.5pt;
+  text-align: left; padding: 6px 9px;
+}
+td { padding: 4px 9px; vertical-align: top; border-top: 1px solid var(--blush); }
+tbody tr:nth-child(odd) td { background: #FFF9FB; }
+tbody tr:nth-child(even) td { background: var(--blush); }
+tr { page-break-inside: avoid; }
+td.n {
+  font-family: "Pixel"; font-size: 7.5pt; color: var(--berry);
+  width: 44px; text-align: center; padding-top: 8px;
+}
+td b, td strong { color: var(--plum); }
+.k {
+  display: inline-block; font-family: "Fredoka"; font-weight: 600;
+  background: var(--mint); color: #2F6B5A;
+  border-radius: 7px; padding: 0 7px; font-size: 9.5pt;
+  box-shadow: 0 2px 0 var(--mint-dk);
+}
+.k.pink { background: var(--petal); color: var(--plum); box-shadow: 0 2px 0 var(--rose); }
+.lbl { font-family: "Fredoka"; font-weight: 500; color: var(--berry); }
+
+/* ---------- Cards, lists ---------- */
+.card {
+  background: var(--blush); border-radius: 18px;
+  padding: 9px 14px; margin: 8px 0;
+  page-break-inside: avoid;
+}
+.card.mint { background: #E9F8F2; border: 2px dashed var(--mint-dk); }
+.card.note { background: #fff; border: 2px dashed var(--rose); }
+.card h3 { margin-top: 2px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; page-break-inside: avoid; }
+.grid2 .card { margin: 0; }
+ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 6px 0; }
+ol.steps > li {
+  counter-increment: s; position: relative;
+  padding: 2px 0 2px 34px; margin: 2px 0;
+}
+ol.steps > li::before {
+  content: counter(s);
+  position: absolute; left: 0; top: 3px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--berry); color: #fff;
+  font-family: "Fredoka"; font-weight: 600; font-size: 10pt;
+  display: flex; align-items: center; justify-content: center;
+}
+ul.dots { padding-left: 0; list-style: none; margin: 6px 0; }
+ul.dots > li { position: relative; padding-left: 22px; margin: 4px 0; }
+ul.dots > li::before {
+  content: ""; position: absolute; left: 4px; top: 7px;
+  width: 9px; height: 9px; background: var(--rose);
+  border-radius: 2px; transform: rotate(45deg);
+}
+ul.sub { margin: 4px 0 2px; }
+.label-img { width: 100%; border-radius: 14px; display: block; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--petal); }
+.side { display: grid; grid-template-columns: 2.6in 1fr; gap: 16px; align-items: start; }
+.icon-img { width: 1.6in; border-radius: 14px; float: right; margin: 0 0 8px 14px; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--petal); }
+.small { font-size: 9pt; color: #8A5A70; }
+.sources a { color: var(--berry); word-break: break-all; }
+.end {
+  text-align: center; margin-top: 24px;
+  font-family: "Fredoka"; font-weight: 500; color: var(--berry); font-size: 12pt;
+}
+</style>
+<style>
+/* ---- Pelvic Reset Split: exercise rows, figures, blocks ---- */
+.cover .frame-fig { width: 3.6in; height: 2.7in; background: var(--bg); border-radius: 14px; display: block; }
+.cover .frame-fig svg { width: 100%; height: 100%; }
+.cover .lede { font-size: 11.5pt; color: var(--plum); max-width: 5.2in; margin: 30px auto 0; }
+
+.fg { width: 100%; height: 100%; display: block; }
+.fg .g { stroke: var(--petal); stroke-width: 1.5; }
+.fg .b, .fg .t, .fg .e, .fg .pd, .fg .mv { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fg .b { stroke: var(--ink); stroke-width: 4.6; }
+.fg .t { stroke: var(--berry); stroke-width: 5.4; }
+.fg .e { stroke: #C9A0B4; stroke-width: 2.2; }
+.fg .pd { stroke: #F2C2D6; stroke-width: 9; }
+.fg .hd { fill: var(--ink); }
+.fg .eq { fill: #F2C2D6; }
+.fg .eqc { fill: #fff; stroke: #C9A0B4; stroke-width: 2.2; }
+.fg .mv { stroke: var(--mint-dk); stroke-width: 1.8; stroke-dasharray: 3 2.5; }
+.arw-path { fill: var(--mint-dk); }
+
+.ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.ex {
+  display: grid; grid-template-columns: 1.05in 1fr; gap: 10px; align-items: center;
+  background: #FFF9FB; border: 2px solid var(--blush); border-radius: 16px; padding: 5px 10px 5px 5px;
+  page-break-inside: avoid; break-inside: avoid;
+}
+.ex-fig { background: var(--blush); border-radius: 11px; height: 0.78in; overflow: hidden; }
+.ex-t { min-width: 0; }
+.ex-n { font-family: "Fredoka"; font-weight: 600; font-size: 11.5pt; color: var(--plum); line-height: 1.15; }
+.ex-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.sets {
+  display: inline-block; font-family: "Fredoka"; font-weight: 600; font-size: 10pt;
+  background: var(--berry); color: #fff; border-radius: 7px; padding: 0 7px;
+}
+.ex-note { font-size: 10pt; line-height: 1.3; color: #7A4A60; margin-top: 4px; }
+.ex.stack { grid-template-columns: 1fr; gap: 6px; padding: 6px; }
+.ex.stack .ex-fig { height: 1.0in; }
+.ex.stack .ex-t { padding: 0 4px 2px; }
+
+.group {
+  grid-column: 1 / -1; background: #fff; border: 2px dashed var(--rose); border-radius: 18px;
+  padding: 6px 8px 8px; page-break-inside: avoid; break-inside: avoid;
+}
+.group-h {
+  display: flex; justify-content: space-between; gap: 8px; padding: 0 6px 6px;
+  font-family: "Pixel"; font-size: 7pt; letter-spacing: .5px; color: var(--berry); text-transform: uppercase;
+}
+.group-r { font-family: "Fredoka"; font-weight: 500; font-size: 10pt; letter-spacing: 0; text-transform: none; color: var(--plum); }
+.group-g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.group.n3 .group-g { grid-template-columns: 1fr 1fr 1fr; }
+
+.blk { margin: 0 0 11px; }
+.blk-h { display: flex; align-items: center; gap: 10px; margin: 0 0 7px; page-break-after: avoid; break-after: avoid; }
+.when {
+  font-family: "Pixel"; font-size: 7pt; letter-spacing: .5px; text-transform: uppercase;
+  padding: 6px 9px 5px; border-radius: 999px; background: var(--mint); color: #2F6B5A;
+}
+.when.w-workout { background: var(--berry); color: #fff; }
+.when.w-abs { background: var(--petal); color: var(--plum); }
+.blk-title { font-family: "Fredoka"; font-weight: 600; font-size: 13pt; color: var(--plum); }
+.blk-r { margin-left: auto; font-size: 10pt; color: #8A5A70; }
+
+.day-sub { font-family: "Fredoka"; font-weight: 500; font-size: 12pt; color: var(--berry); margin: 0 0 10px; }
+.focus-card ul { margin: 0; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.legend-row .sw { display: inline-block; width: 22px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+.week { width: 100%; }
+.week td:first-child { width: 22%; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path class="arw-path" d="M0,0 L10,5 L0,10 z"/></marker></defs></svg>
+
+<!-- ===================== COVER ===================== -->
+<div class="cover">
+  <svg class="px" style="left:34px;top:40px" width="56" height="48" viewBox="0 0 7 6" shape-rendering="crispEdges"><g fill="#fff"><rect x="1" y="0" width="2" height="1"/><rect x="4" y="0" width="2" height="1"/><rect x="0" y="1" width="7" height="2"/><rect x="1" y="3" width="5" height="1"/><rect x="2" y="4" width="3" height="1"/><rect x="3" y="5" width="1" height="1"/></g></svg>
+  <svg class="px" style="right:44px;top:120px" width="35" height="30" viewBox="0 0 7 6" shape-rendering="crispEdges"><g fill="#D6457A"><rect x="1" y="0" width="2" height="1"/><rect x="4" y="0" width="2" height="1"/><rect x="0" y="1" width="7" height="2"/><rect x="1" y="3" width="5" height="1"/><rect x="2" y="4" width="3" height="1"/><rect x="3" y="5" width="1" height="1"/></g></svg>
+  <svg class="px" style="left:60px;bottom:150px" width="42" height="36" viewBox="0 0 7 6" shape-rendering="crispEdges"><g fill="#BFEBDD"><rect x="1" y="0" width="2" height="1"/><rect x="4" y="0" width="2" height="1"/><rect x="0" y="1" width="7" height="2"/><rect x="1" y="3" width="5" height="1"/><rect x="2" y="4" width="3" height="1"/><rect x="3" y="5" width="1" height="1"/></g></svg>
+  <svg class="px" style="right:56px;bottom:200px" width="63" height="54" viewBox="0 0 7 6" shape-rendering="crispEdges"><g fill="#fff"><rect x="1" y="0" width="2" height="1"/><rect x="4" y="0" width="2" height="1"/><rect x="0" y="1" width="7" height="2"/><rect x="1" y="3" width="5" height="1"/><rect x="2" y="4" width="3" height="1"/><rect x="3" y="5" width="1" height="1"/></g></svg>
+  <div class="tag">&#9829; NEW SPLIT &middot; 5 DAYS &#9829;</div>
+  <h1>Pelvic Reset<br>Split</h1>
+  <p class="sub">a week of workouts to even out your hips</p>
+  <div class="photo-frame">
+    <div class="frame-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="26" cy="51" r="6"/><polyline class="b" points="34,56 34,82 18,82"/><polyline class="t" points="34,56 66,69"/><polyline class="b" points="66,69 98,82"/><polyline class="b" points="36,56 40,32"/></svg></div>
+    <div class="cap">side planks, every day &#9829;</div>
+  </div>
+  <p class="lede">Normal strength work, with wake-up drills before and corrective work after. Pink on every little drawing shows the muscle doing the work.</p>
+  <div class="meta">
+    <span>Mon &ndash; Fri</span>
+    <span>Daily 10-minute routine</span>
+    <span>Fixes lateral pelvic tilt</span>
+  </div>
+</div>
+
+<section>
+  <h2><span class="num">01</span> What this split fixes</h2>
+  <div class="wavy"></div>
+  <p class="lead">It corrects a <strong>lateral pelvic tilt</strong> (one hip sitting higher than the other) and the muscle imbalances that come with it.</p>
+  <div class="grid2">
+    <div class="card focus-card">
+      <h3>Calm these down</h3>
+      <p class="small" style="margin:0 0 4px">Overactive, doing too much</p>
+      <ul class="dots"><li>Right upper trap</li><li>Right QL (lower back, side)</li><li>Right hip flexor chain</li></ul>
+    </div>
+    <div class="card mint focus-card">
+      <h3>Wake these up</h3>
+      <p class="small" style="margin:0 0 4px">Weak, need strength</p>
+      <ul class="dots"><li>Left glute med</li><li>Left obliques</li><li>Lower traps</li><li>Serratus</li></ul>
+    </div>
+  </div>
+  <p style="margin:8px 0 0">It also rebalances rotation through the <strong>thoracic spine</strong> (mid-back).</p>
+</section>
+
+<section>
+  <h2><span class="num">02</span> The week at a glance</h2>
+  <div class="wavy"></div>
+  <table class="week">
+    <thead><tr><th>Day</th><th>Training</th><th>Focus</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Every day</strong></td><td>Daily 10</td><td>Breathing, hangs, side planks, walking, mid-back mobility</td></tr>
+      <tr><td><strong>Monday</strong></td><td>Quads &amp; calves</td><td>Pelvic stability + glute med</td></tr>
+      <tr><td><strong>Tuesday</strong></td><td>Shoulders, arms &amp; abs</td><td>Scapular + thoracic correction</td></tr>
+      <tr><td><strong>Wednesday</strong></td><td>One-leg day</td><td>Unilateral stability + pelvic control</td></tr>
+      <tr><td><strong>Thursday</strong></td><td>Back &amp; abs</td><td>Mid-back + posture restoration</td></tr>
+      <tr><td><strong>Friday</strong></td><td>Glutes &amp; hamstrings</td><td>Pelvic alignment + glute activation</td></tr>
+    </tbody>
+  </table>
+  <div class="card note">
+    <h3>How to read the drawings</h3>
+    <div class="legend-row">
+      <span><span class="sw" style="background:var(--berry)"></span>the muscle doing the work</span>
+      <span><span class="sw" style="background:var(--mint-dk)"></span>dotted arrow = which way to move</span>
+      <span><span class="sets">3 &times; 10</span> sets &times; reps</span>
+      <span><span class="k pink">LEFT focus</span> <span class="k">RIGHT focus</span> extra work on that side</span>
+    </div>
+  </div>
+</section>
+
+<section class="break">
+  <h2><span class="num">03</span> The Daily 10</h2>
+  <div class="wavy"></div>
+  <p class="lead">About 10 minutes, almost every day. These matter most.</p>
+  <div class="ex-grid"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="96,34 96,84"/><circle class="hd" cx="18" cy="76" r="6"/><polyline class="b" points="28,80 44,82"/><polyline class="t" points="26,78 60,78"/><polyline class="b" points="60,78 62,54 94,52"/><path class="mv" d="M44 72 L44 60" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">90/90 Breathing</div><div class="ex-note">Helps reposition the pelvis and rib cage.</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="28,4 92,4"/><polyline class="b" points="50,4 54,26 66,26 70,4"/><circle class="hd" cx="60" cy="17" r="6"/><polyline class="t" points="60,26 60,50"/><polyline class="b" points="60,50 56,72"/><polyline class="b" points="60,50 64,72"/></svg></div><div class="ex-t"><div class="ex-n">Dead Hangs</div><div class="ex-note">Can decompress asymmetry through the spine and ribs.</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="26" cy="51" r="6"/><polyline class="b" points="34,56 34,82 18,82"/><polyline class="t" points="34,56 66,69"/><polyline class="b" points="66,69 98,82"/><polyline class="b" points="36,56 40,32"/></svg></div><div class="ex-t"><div class="ex-n">Side Planks</div><div class="ex-chips"><span class="k">RIGHT focus</span></div><div class="ex-note">Oblique and pelvic stability. Extra focus on the weaker right side.</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="60" cy="15" r="6"/><polyline class="b" points="60,23 60,48"/><polyline class="b" points="60,27 54,38 55,48"/><polyline class="b" points="60,27 66,38 72,44"/><polyline class="b" points="60,48 65,65 74,82"/><polyline class="t" points="60,48 52,64 44,82"/></svg></div><div class="ex-t"><div class="ex-n">Walking</div><div class="ex-note">Steady walking improves pelvic mechanics surprisingly well.</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="20" cy="72" r="6"/><polyline class="b" points="28,77 48,82"/><polyline class="b" points="28,76 60,78"/><polyline class="b" points="60,78 74,64 88,80"/><polyline class="t" points="28,74 40,52"/><path class="mv" d="M46 54 Q30 34 14 58" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Open Books</div><div class="ex-note">Thoracic mobility: rotate the top arm open and follow it with your eyes.</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="20" cy="62" r="6"/><polyline class="b" points="30,58 30,82"/><polyline class="b" points="76,58 76,82 98,82"/><polyline class="t" points="30,58 53,46 76,58"/><path class="mv" d="M53 42 L53 30" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Cat-Cows</div><div class="ex-note">Thoracic mobility: round and arch the spine slowly.</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="eqc" cx="46" cy="77" r="6"/><circle class="hd" cx="20" cy="73" r="6"/><polyline class="b" points="30,73 30,61 20,63"/><polyline class="t" points="28,74 46,70 66,82"/><polyline class="b" points="66,82 80,62 94,82"/></svg></div><div class="ex-t"><div class="ex-n">Foam Roller Extensions</div><div class="ex-note">Thoracic mobility: roller under the upper back, ease back over it.</div></div></div></div>
+</section>
+
+<section>
+  <h2><span class="num">04</span> Rest days</h2>
+  <div class="wavy"></div>
+  <p style="margin:0 0 6px">The split runs Monday to Friday, so Saturday and Sunday are off from lifting.</p>
+  <div class="card">
+    <h3>Ideas for the weekend</h3>
+    <p class="small" style="margin:0 0 4px">A suggestion, not part of the original split.</p>
+    <ul class="dots"><li>Keep doing the Daily 10.</li><li>Go for a long, easy walk.</li><li>Repeat Friday's mobility stretches if your hips feel tight.</li></ul>
+  </div>
+</section>
+
+<section class="break">
+  <h2><span class="num">05</span> Monday &middot; Quads &amp; calves</h2>
+  <div class="wavy"></div>
+  <p class="day-sub">Pelvic stability + glute med focus</p>
+  <div class="blk"><div class="blk-h"><span class="when w-before">Before</span><span class="blk-title">Activation circuit</span></div><div class="ex-grid"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="60" cy="20" r="6"/><polyline class="b" points="60,26 60,50"/><polyline class="b" points="50,30 70,30"/><polyline class="b" points="50,30 48,42 58,44"/><polyline class="b" points="70,30 72,42 62,44"/><polyline class="b" points="52,50 68,50"/><polyline class="b" points="52,50 44,64 42,82"/><polyline class="e" points="46,62 75,62"/><polyline class="t" points="68,50 76,64 78,82"/><path class="mv" d="M80 12 L102 12" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Banded lateral walks</div><div class="ex-chips"><span class="sets">2 × 15</span><span class="k pink">LEFT focus</span></div><div class="ex-note">Extra emphasis stepping to the left</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="18" cy="78" r="6"/><polyline class="b" points="28,81 46,82"/><polyline class="b" points="26,79 60,64"/><polyline class="b" points="60,64 96,40"/><polyline class="t" points="60,64 78,58"/><polyline class="b" points="78,58 80,82"/></svg></div><div class="ex-t"><div class="ex-n">Single-leg glute bridge</div><div class="ex-chips"><span class="sets">2 × 10</span><span class="k pink">LEFT focus</span></div><div class="ex-note">Add an extra set on the left if needed</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="b" points="30,78 8,66"/><circle class="hd" cx="18" cy="76" r="6"/><polyline class="b" points="30,78 30,52"/><polyline class="b" points="62,78 98,74"/><polyline class="b" points="62,78 62,56 82,56"/><polyline class="t" points="26,78 62,78"/></svg></div><div class="ex-t"><div class="ex-n">Dead bugs</div><div class="ex-chips"><span class="sets">2 × 10</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="96,34 96,84"/><circle class="hd" cx="18" cy="76" r="6"/><polyline class="b" points="28,80 44,82"/><polyline class="t" points="26,78 60,78"/><polyline class="b" points="60,78 62,54 94,52"/><path class="mv" d="M44 72 L44 60" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">90/90 breathing</div><div class="ex-chips"><span class="sets">2 min</span></div></div></div></div></div><div class="blk"><div class="blk-h"><span class="when w-workout">Workout</span><span class="blk-title">Main lifts</span></div><div class="ex-grid"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="pd" points="30,20 48,72"/><polyline class="e" points="58,84 92,78"/><circle class="hd" cx="38" cy="25" r="6"/><polyline class="b" points="42,34 52,66"/><polyline class="b" points="42,36 50,32"/><polyline class="t" points="52,66 76,58"/><polyline class="b" points="76,58 70,82"/></svg></div><div class="ex-t"><div class="ex-n">Hack squat</div><div class="ex-chips"><span class="sets">3 × 8–10</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><rect class="eq" x="80" y="60" width="26" height="5" rx="1.5"/><polyline class="e" points="86,65 86,84"/><polyline class="e" points="100,65 100,84"/><circle class="hd" cx="60" cy="16" r="6"/><polyline class="b" points="60,24 62,52"/><polyline class="b" points="60,28 52,46"/><circle class="eqc" cx="51" cy="50" r="3.5"/><polyline class="b" points="62,52 70,74 86,60"/><polyline class="t" points="62,52 42,60"/><polyline class="b" points="42,60 40,82"/></svg></div><div class="ex-t"><div class="ex-n">Bulgarian split squats</div><div class="ex-chips"><span class="sets">3 × 8</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="pd" points="18,40 34,76"/><polyline class="e" points="34,78 58,78"/><polyline class="e" points="42,78 42,84"/><polyline class="pd" points="78,32 96,58"/><circle class="hd" cx="20" cy="42" r="6"/><polyline class="b" points="26,50 42,74"/><polyline class="b" points="28,54 38,66 44,70"/><polyline class="t" points="42,74 64,50"/><polyline class="b" points="64,50 86,44"/></svg></div><div class="ex-t"><div class="ex-n">Leg press</div><div class="ex-chips"><span class="sets">3 × 10–12</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="pd" points="36,38 40,70"/><polyline class="e" points="40,70 68,70"/><polyline class="e" points="54,70 54,84"/><circle class="hd" cx="40" cy="28" r="6"/><polyline class="b" points="40,36 46,66"/><polyline class="b" points="42,42 50,56 58,66"/><polyline class="t" points="46,66 70,66"/><polyline class="b" points="70,66 96,60"/><circle class="eqc" cx="94" cy="62" r="3"/></svg></div><div class="ex-t"><div class="ex-n">Leg extension</div><div class="ex-chips"><span class="sets">3 × 8–10</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><rect class="eq" x="64" y="76" width="30" height="8" rx="1.5"/><circle class="hd" cx="60" cy="12" r="6"/><polyline class="b" points="60,20 60,44"/><polyline class="b" points="60,24 63,42"/><polyline class="b" points="60,44 60,60"/><polyline class="t" points="60,60 60,72"/><polyline class="b" points="60,72 68,76"/><path class="mv" d="M50 76 L50 62" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Calf raises</div><div class="ex-chips"><span class="sets">3 × 10</span></div></div></div></div></div><div class="blk"><div class="blk-h"><span class="when w-after">After</span><span class="blk-title">Stretch</span></div><div class="ex-grid"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="64" cy="22" r="6"/><polyline class="b" points="64,30 66,60"/><polyline class="b" points="65,32 76,10"/><polyline class="b" points="66,60 42,60 42,82"/><polyline class="t" points="66,60 80,82"/><polyline class="b" points="80,82 104,82"/></svg></div><div class="ex-t"><div class="ex-n">Hip flexor stretch</div><div class="ex-chips"><span class="k pink">LEFT focus</span></div><div class="ex-note">Especially the left side</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="b" points="60,50 54,82"/><polyline class="b" points="60,50 66,82"/><circle class="hd" cx="46" cy="20" r="6"/><polyline class="b" points="48,30 46,46"/><polyline class="t" points="60,50 58,38 52,28"/><polyline class="b" points="56,29 64,14 48,6"/></svg></div><div class="ex-t"><div class="ex-n">QL stretch</div><div class="ex-chips"><span class="k pink">LEFT focus</span></div><div class="ex-note">Left QL, on the elevated side</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="48" cy="26" r="6"/><polyline class="b" points="48,34 54,60"/><polyline class="b" points="50,38 38,62"/><polyline class="b" points="54,60 36,64 32,82"/><polyline class="t" points="54,60 96,82"/></svg></div><div class="ex-t"><div class="ex-n">Adductor mobility</div></div></div></div></div>
+</section>
+
+<section class="break">
+  <h2><span class="num">06</span> Tuesday &middot; Shoulders, arms &amp; abs</h2>
+  <div class="wavy"></div>
+  <p class="day-sub">Scapular + thoracic correction</p>
+  <div class="blk"><div class="blk-h"><span class="when w-before">Before</span><span class="blk-title">Wake-up drills</span></div><div class="ex-grid"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="60" cy="18" r="6"/><polyline class="b" points="60,26 60,52"/><polyline class="b" points="60,52 55,82"/><polyline class="b" points="60,52 65,82"/><polyline class="b" points="50,30 70,30"/><polyline class="t" points="50,30 40,32 36,14"/><polyline class="t" points="70,30 80,32 84,14"/><path class="mv" d="M24 32 L24 14" marker-end="url(#arw)"/><path class="mv" d="M96 32 L96 14" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Wall slides</div><div class="ex-chips"><span class="sets">1–2 × 10</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="18" cy="76" r="6"/><polyline class="b" points="26,79 62,79"/><polyline class="b" points="62,79 76,62 90,82"/><polyline class="t" points="30,79 30,50"/><circle class="eqc" cx="30" cy="47" r="4"/><path class="mv" d="M42 70 L42 54" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Serratus punches</div><div class="ex-chips"><span class="sets">1–2 × 12</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="30,34 90,34"/><circle class="hd" cx="60" cy="18" r="6"/><polyline class="b" points="60,26 60,52"/><polyline class="b" points="60,52 55,82"/><polyline class="b" points="60,52 65,82"/><polyline class="b" points="52,30 68,30"/><polyline class="t" points="52,30 28,32"/><polyline class="t" points="68,30 92,32"/><path class="mv" d="M40 46 L22 46" marker-end="url(#arw)"/><path class="mv" d="M80 46 L98 46" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Band pull-aparts</div><div class="ex-chips"><span class="sets">1 × 15</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="20" cy="72" r="6"/><polyline class="b" points="28,77 48,82"/><polyline class="b" points="28,76 60,78"/><polyline class="b" points="60,78 74,64 88,80"/><polyline class="t" points="28,74 40,52"/><path class="mv" d="M46 54 Q30 34 14 58" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Thoracic open books</div><div class="ex-chips"><span class="sets">5 each side</span></div></div></div></div></div><div class="blk"><div class="blk-h"><span class="when w-workout">Workout</span><span class="blk-title">Main lifts</span></div><div class="ex-grid"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="108,84 66,14"/><polyline class="b" points="20,82 40,82 44,62"/><polyline class="b" points="44,62 66,62 66,82"/><polyline class="b" points="44,62 46,34"/><circle class="hd" cx="46" cy="24" r="6"/><polyline class="b" points="46,38 40,52"/><polyline class="t" points="46,36 62,34 74,28"/></svg></div><div class="ex-t"><div class="ex-n">Single-arm landmine press</div><div class="ex-chips"><span class="sets">3 × 10 each</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><rect class="eq" x="22" y="60" width="66" height="5" rx="1.5"/><polyline class="e" points="28,65 28,84"/><polyline class="e" points="82,65 82,84"/><circle class="hd" cx="26" cy="53" r="6"/><polyline class="b" points="34,57 72,57"/><polyline class="b" points="72,57 88,60 90,82"/><polyline class="t" points="38,57 40,44 38,30"/><circle class="eqc" cx="38" cy="26" r="5"/></svg></div><div class="ex-t"><div class="ex-n">Close-grip bench press</div><div class="ex-chips"><span class="sets">3 × 10–12</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="60" cy="15" r="6"/><polyline class="b" points="60,23 60,50"/><polyline class="b" points="60,50 58,66 57,82"/><polyline class="b" points="60,50 62,66 64,82"/><polyline class="t" points="60,27 63,44"/><polyline class="b" points="63,44 73,32"/><circle class="eqc" cx="74" cy="30" r="4"/><path class="mv" d="M82 46 Q86 36 78 28" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Alternating dumbbell curls</div><div class="ex-chips"><span class="sets">3 × 12</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="60" cy="16" r="6"/><polyline class="b" points="60,24 60,50"/><polyline class="b" points="60,50 55,82"/><polyline class="b" points="60,50 65,82"/><polyline class="b" points="52,28 68,28"/><polyline class="t" points="52,28 30,30"/><polyline class="t" points="68,28 90,30"/><circle class="eqc" cx="27" cy="30" r="3.5"/><circle class="eqc" cx="93" cy="30" r="3.5"/><path class="mv" d="M20 48 L20 36" marker-end="url(#arw)"/><path class="mv" d="M100 48 L100 36" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Dumbbell lateral raises</div><div class="ex-chips"><span class="sets">3 × 12–15</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><rect class="eq" x="22" y="60" width="66" height="5" rx="1.5"/><polyline class="e" points="28,65 28,84"/><polyline class="e" points="82,65 82,84"/><circle class="hd" cx="26" cy="53" r="6"/><polyline class="b" points="34,57 72,57"/><polyline class="b" points="72,57 88,60 90,82"/><polyline class="t" points="38,57 36,34"/><polyline class="b" points="36,34 24,44"/><circle class="eqc" cx="21" cy="46" r="4"/></svg></div><div class="ex-t"><div class="ex-n">DB skull crushers</div><div class="ex-chips"><span class="sets">3 × 12–15</span></div><div class="ex-note">On a flat bench</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="60" cy="15" r="6"/><polyline class="b" points="60,23 60,50"/><polyline class="b" points="60,50 58,66 57,82"/><polyline class="b" points="60,50 62,66 64,82"/><polyline class="t" points="60,27 63,44"/><polyline class="b" points="63,44 73,32"/><rect class="eq" x="71" y="23" width="5" height="12" rx="1.5"/><path class="mv" d="M82 46 Q86 36 78 28" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">DB hammer curls</div><div class="ex-chips"><span class="sets">3 × 12</span></div></div></div></div></div><div class="blk"><div class="blk-h"><span class="when w-after">After</span><span class="blk-title">Corrective strengthening</span></div><div class="ex-grid"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="106,8 106,84"/><polyline class="e" points="70,20 106,24"/><circle class="hd" cx="58" cy="14" r="6"/><polyline class="b" points="58,22 58,48"/><polyline class="b" points="58,48 52,82"/><polyline class="b" points="58,48 66,82"/><polyline class="t" points="58,27 46,24 70,20"/></svg></div><div class="ex-t"><div class="ex-n">Face pulls</div><div class="ex-chips"><span class="sets">3 × 15</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="30,34 90,34"/><circle class="hd" cx="60" cy="18" r="6"/><polyline class="b" points="60,26 60,52"/><polyline class="b" points="60,52 55,82"/><polyline class="b" points="60,52 65,82"/><polyline class="b" points="52,30 68,30"/><polyline class="t" points="52,30 28,32"/><polyline class="t" points="68,30 92,32"/><path class="mv" d="M40 46 L22 46" marker-end="url(#arw)"/><path class="mv" d="M80 46 L98 46" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Band pull-aparts</div><div class="ex-chips"><span class="sets">2 × 20</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="18" cy="76" r="6"/><polyline class="b" points="26,79 62,79"/><polyline class="b" points="62,79 76,62 90,82"/><polyline class="t" points="30,79 30,50"/><circle class="eqc" cx="30" cy="47" r="4"/><path class="mv" d="M42 70 L42 54" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Serratus punches</div><div class="ex-chips"><span class="sets">2 × 15</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="t" points="38,78 10,62"/><circle class="hd" cx="30" cy="76" r="6"/><polyline class="b" points="38,79 72,79"/><polyline class="b" points="72,79 106,81"/><path class="mv" d="M8 78 L8 66" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Prone Y raises</div><div class="ex-chips"><span class="sets">2 × 15</span></div></div></div></div></div><div class="blk"><div class="blk-h"><span class="when w-abs">Abs</span><span class="blk-title">Core circuit</span><span class="blk-r">1 min rest between rounds</span></div><div class="ex-grid"><div class="group n2"><div class="group-h"><span>Superset</span><span class="group-r">10 s rest after</span></div><div class="group-g"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="18" cy="78" r="6"/><polyline class="b" points="28,81 44,82"/><polyline class="b" points="26,80 62,80"/><polyline class="t" points="62,80 66,46"/><polyline class="t" points="62,80 94,62"/><path class="mv" d="M74 44 Q90 46 98 56" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Pendulum leg lift</div><div class="ex-chips"><span class="sets">3 × 12 each</span></div><div class="ex-note">Hold 2 s on each leg</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="18" cy="78" r="6"/><polyline class="b" points="28,81 46,82"/><polyline class="t" points="26,80 58,72"/><polyline class="b" points="58,72 46,52 66,46"/><path class="mv" d="M76 52 Q68 36 52 40" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Reverse crunch</div><div class="ex-chips"><span class="sets">3 × 12</span></div></div></div></div></div><div class="group n2"><div class="group-h"><span>Superset</span><span class="group-r">10 s rest after</span></div><div class="group-g"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="34,56 98,82"/><circle class="hd" cx="26" cy="51" r="6"/><polyline class="b" points="34,56 34,82 18,82"/><polyline class="b" points="36,56 40,32"/><polyline class="t" points="34,56 66,76"/><polyline class="b" points="66,76 98,82"/><path class="mv" d="M74 80 L74 70" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Side plank dips</div><div class="ex-chips"><span class="sets">3 × 15 each</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="108,8 108,84"/><polyline class="e" points="60,40 108,40"/><circle class="hd" cx="60" cy="16" r="6"/><polyline class="b" points="60,50 54,82"/><polyline class="b" points="60,50 66,82"/><polyline class="b" points="52,28 68,28"/><polyline class="b" points="52,28 58,40"/><polyline class="b" points="68,28 62,40"/><polyline class="t" points="60,24 60,50"/></svg></div><div class="ex-t"><div class="ex-n">Pallof press</div><div class="ex-chips"><span class="sets">3 × 12 each</span></div><div class="ex-note">Anti-rotation: resist the cable pulling you sideways</div></div></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="34" cy="47" r="6"/><polyline class="b" points="42,56 72,38"/><polyline class="t" points="60,80 40,54"/><polyline class="t" points="60,80 92,48"/></svg></div><div class="ex-t"><div class="ex-n">V-ups</div><div class="ex-chips"><span class="sets">3 × 12</span></div></div></div></div></div>
+</section>
+
+<section class="break">
+  <h2><span class="num">07</span> Wednesday &middot; One-leg day</h2>
+  <div class="wavy"></div>
+  <p class="day-sub">Unilateral stability + pelvic control</p>
+  <div class="blk"><div class="blk-h"><span class="when w-workout">Workout</span><span class="blk-title">Main lifts</span></div><div class="ex-grid"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="18" cy="42" r="6"/><polyline class="b" points="52,48 26,44"/><polyline class="b" points="28,45 28,64"/><circle class="eqc" cx="28" cy="67" r="3.5"/><polyline class="b" points="52,48 90,42"/><polyline class="t" points="52,48 50,64 50,82"/></svg></div><div class="ex-t"><div class="ex-n">Single-leg RDLs</div><div class="ex-chips"><span class="sets">3 × 10 each</span><span class="k pink">LEFT focus</span></div><div class="ex-note">Extra set on the left</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><rect class="eq" x="80" y="60" width="26" height="5" rx="1.5"/><polyline class="e" points="86,65 86,84"/><polyline class="e" points="100,65 100,84"/><circle class="hd" cx="60" cy="16" r="6"/><polyline class="b" points="60,24 62,52"/><polyline class="b" points="60,28 52,46"/><circle class="eqc" cx="51" cy="50" r="3.5"/><polyline class="b" points="62,52 70,74 86,60"/><polyline class="t" points="62,52 42,60"/><polyline class="b" points="42,60 40,82"/></svg></div><div class="ex-t"><div class="ex-n">Rear-foot-elevated split squats</div><div class="ex-chips"><span class="sets">3 × 10 each</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><rect class="eq" x="56" y="64" width="32" height="20" rx="1.5"/><circle class="hd" cx="53" cy="12" r="6"/><polyline class="b" points="52,20 50,42"/><polyline class="b" points="52,24 52,42"/><circle class="eqc" cx="52" cy="45" r="3"/><polyline class="b" points="50,42 42,62 36,82"/><polyline class="t" points="50,42 64,46 64,62"/></svg></div><div class="ex-t"><div class="ex-n">Step-ups</div><div class="ex-chips"><span class="sets">3 × 10</span><span class="k pink">LEFT focus</span></div><div class="ex-note">More control on the left</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="pd" points="18,40 34,76"/><polyline class="e" points="34,78 58,78"/><polyline class="e" points="42,78 42,84"/><polyline class="pd" points="78,32 96,58"/><circle class="hd" cx="20" cy="42" r="6"/><polyline class="b" points="26,50 42,74"/><polyline class="b" points="28,54 38,66 44,70"/><polyline class="b" points="42,74 54,66 56,78"/><polyline class="t" points="42,74 64,50"/><polyline class="b" points="64,50 86,44"/></svg></div><div class="ex-t"><div class="ex-n">Single-leg press</div><div class="ex-chips"><span class="sets">3 × 10</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="18" cy="42" r="6"/><polyline class="b" points="52,48 26,44"/><polyline class="b" points="30,45 30,24"/><polyline class="b" points="52,48 90,42"/><polyline class="t" points="52,48 50,64 50,82"/><path class="mv" d="M60 30 Q72 22 82 32" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Hip airplanes</div><div class="ex-chips"><span class="sets">2 × 8 each</span></div><div class="ex-note">Cable or assisted</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><rect class="eq" x="86" y="60" width="26" height="5" rx="1.5"/><polyline class="e" points="92,65 92,84"/><polyline class="e" points="106,65 106,84"/><circle class="hd" cx="22" cy="54" r="6"/><polyline class="b" points="30,58 30,82 14,82"/><polyline class="b" points="30,58 62,58"/><polyline class="b" points="62,58 94,66"/><polyline class="t" points="62,58 96,58"/></svg></div><div class="ex-t"><div class="ex-n">Copenhagen planks</div><div class="ex-chips"><span class="sets">2 × 20 s</span><span class="k">RIGHT focus</span></div><div class="ex-note">Extra time on the right</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><rect class="eq" x="64" y="76" width="30" height="8" rx="1.5"/><circle class="hd" cx="60" cy="12" r="6"/><polyline class="b" points="60,20 60,44"/><polyline class="b" points="60,24 63,42"/><polyline class="b" points="60,44 60,60"/><polyline class="t" points="60,60 60,72"/><polyline class="b" points="60,72 68,76"/><path class="mv" d="M50 76 L50 62" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Calf raises</div><div class="ex-chips"><span class="sets">3 × to failure</span></div></div></div></div></div>
+</section>
+
+<section class="break">
+  <h2><span class="num">08</span> Thursday &middot; Back &amp; abs</h2>
+  <div class="wavy"></div>
+  <p class="day-sub">Mid-back + posture restoration</p>
+  <div class="blk"><div class="blk-h"><span class="when w-workout">Workout</span><span class="blk-title">Main lifts</span></div><div class="ex-grid"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="28,4 92,4"/><polyline class="b" points="50,4 54,26 66,26 70,4"/><circle class="hd" cx="60" cy="17" r="6"/><polyline class="t" points="54,26 66,26"/><polyline class="b" points="60,26 60,50"/><polyline class="b" points="60,50 56,72"/><polyline class="b" points="60,50 64,72"/><path class="mv" d="M84 40 L84 26" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Scapular pull-ups</div><div class="ex-chips"><span class="sets">3 × 12</span><span class="k">RIGHT focus</span></div><div class="ex-note">Retracts the right shoulder</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="64,2 64,38"/><polyline class="e" points="58,38 70,38"/><polyline class="e" points="40,64 64,64"/><polyline class="e" points="52,64 52,84"/><rect class="eq" x="64" y="52" width="12" height="5" rx="1.5"/><circle class="hd" cx="42" cy="24" r="6"/><polyline class="b" points="46,62 44,32"/><polyline class="b" points="46,62 70,60 72,82"/><polyline class="t" points="44,34 46,50 64,38"/><path class="mv" d="M84 14 L84 32" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Neutral-grip lat pulldown</div><div class="ex-chips"><span class="sets">3 × 15</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="25" cy="52" r="6"/><polyline class="b" points="64,46 36,52"/><polyline class="b" points="64,46 62,64 64,82"/><polyline class="b" points="64,46 66,64 70,82"/><polyline class="t" points="36,52 36,72"/><circle class="eqc" cx="36" cy="75" r="3.5"/><path class="mv" d="M46 76 Q52 62 46 52" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Reverse fly</div><div class="ex-chips"><span class="sets">3 × 12</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="10,8 10,84"/><polyline class="e" points="10,44 62,44"/><circle class="hd" cx="58" cy="15" r="6"/><polyline class="b" points="58,23 60,50"/><polyline class="b" points="60,50 52,82"/><polyline class="b" points="60,50 68,82"/><polyline class="t" points="58,28 72,40 62,44"/><path class="mv" d="M28 52 L46 52" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Single-arm cable rows</div><div class="ex-chips"><span class="sets">3 × 12</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="pd" points="44,40 84,72"/><polyline class="e" points="84,72 84,84"/><polyline class="e" points="64,62 58,84"/><circle class="hd" cx="40" cy="32" r="6"/><polyline class="b" points="48,38 80,62"/><polyline class="b" points="80,62 94,82"/><polyline class="t" points="50,40 64,52 56,64"/><circle class="eqc" cx="56" cy="67" r="3.5"/></svg></div><div class="ex-t"><div class="ex-n">Chest-supported rows</div><div class="ex-chips"><span class="sets">3 × 12</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="106,8 106,84"/><polyline class="e" points="70,26 106,30"/><polyline class="e" points="38,62 66,62"/><polyline class="e" points="42,62 42,84"/><polyline class="e" points="62,62 62,84"/><circle class="hd" cx="56" cy="20" r="6"/><polyline class="b" points="56,28 56,58"/><polyline class="b" points="56,58 78,60 80,82"/><polyline class="t" points="56,32 44,30 70,26"/></svg></div><div class="ex-t"><div class="ex-n">Seated face pulls</div><div class="ex-chips"><span class="sets">3 × 15</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="t" points="38,78 10,62"/><circle class="hd" cx="30" cy="76" r="6"/><polyline class="b" points="38,79 72,79"/><polyline class="b" points="72,79 106,81"/><path class="mv" d="M8 78 L8 66" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Prone Y raises</div><div class="ex-chips"><span class="sets">2 × 15</span></div></div></div></div></div><div class="blk"><div class="blk-h"><span class="when w-abs">Abs</span><span class="blk-title">Core circuit</span><span class="blk-r">1 min rest between rounds</span></div><div class="ex-grid"><div class="group n2"><div class="group-h"><span>Superset</span><span class="group-r">10 s rest after</span></div><div class="group-g"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="18" cy="78" r="6"/><polyline class="b" points="28,81 44,82"/><polyline class="b" points="26,80 62,80"/><polyline class="t" points="62,80 66,46"/><polyline class="t" points="62,80 94,62"/><path class="mv" d="M74 44 Q90 46 98 56" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Pendulum leg lift</div><div class="ex-chips"><span class="sets">3 × 12 each</span></div><div class="ex-note">Hold 2 s on each leg</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="18" cy="78" r="6"/><polyline class="b" points="28,81 46,82"/><polyline class="t" points="26,80 58,72"/><polyline class="b" points="58,72 46,52 66,46"/><path class="mv" d="M76 52 Q68 36 52 40" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Reverse crunch</div><div class="ex-chips"><span class="sets">3 × 12</span></div></div></div></div></div><div class="group n2"><div class="group-h"><span>Superset</span><span class="group-r">10 s rest after</span></div><div class="group-g"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="34,56 98,82"/><circle class="hd" cx="26" cy="51" r="6"/><polyline class="b" points="34,56 34,82 18,82"/><polyline class="b" points="36,56 40,32"/><polyline class="t" points="34,56 66,76"/><polyline class="b" points="66,76 98,82"/><path class="mv" d="M74 80 L74 70" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Side plank dips</div><div class="ex-chips"><span class="sets">3 × 15 each</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="108,8 108,84"/><polyline class="e" points="60,40 108,40"/><circle class="hd" cx="60" cy="16" r="6"/><polyline class="b" points="60,50 54,82"/><polyline class="b" points="60,50 66,82"/><polyline class="b" points="52,28 68,28"/><polyline class="b" points="52,28 58,40"/><polyline class="b" points="68,28 62,40"/><polyline class="t" points="60,24 60,50"/></svg></div><div class="ex-t"><div class="ex-n">Pallof press</div><div class="ex-chips"><span class="sets">3 × 12 each</span></div><div class="ex-note">Anti-rotation: resist the cable pulling you sideways</div></div></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="34" cy="47" r="6"/><polyline class="b" points="42,56 72,38"/><polyline class="t" points="60,80 40,54"/><polyline class="t" points="60,80 92,48"/></svg></div><div class="ex-t"><div class="ex-n">V-ups</div><div class="ex-chips"><span class="sets">3 × 12</span></div></div></div></div></div>
+</section>
+
+<section class="break">
+  <h2><span class="num">09</span> Friday &middot; Glutes &amp; hamstrings</h2>
+  <div class="wavy"></div>
+  <p class="day-sub">Pelvic alignment + glute activation</p>
+  <div class="blk"><div class="blk-h"><span class="when w-workout">Workout</span><span class="blk-title">Main lifts</span></div><div class="ex-grid"><div class="group n3"><div class="group-h"><span>Tri-set</span><span class="group-r">3 rounds, back to back</span></div><div class="group-g"><div class="ex stack"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><rect class="eq" x="8" y="60" width="22" height="5" rx="1.5"/><polyline class="e" points="14,65 14,84"/><polyline class="e" points="24,65 24,84"/><circle class="hd" cx="18" cy="47" r="6"/><polyline class="b" points="26,54 60,56"/><polyline class="t" points="60,56 80,56"/><polyline class="b" points="80,56 82,82"/></svg></div><div class="ex-t"><div class="ex-n">KAS glute bridge</div><div class="ex-chips"><span class="sets">5 reps</span></div></div></div><div class="ex stack"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><rect class="eq" x="8" y="60" width="22" height="5" rx="1.5"/><polyline class="e" points="14,65 14,84"/><polyline class="e" points="24,65 24,84"/><circle class="hd" cx="18" cy="47" r="6"/><polyline class="b" points="26,54 60,56"/><circle class="eqc" cx="58" cy="50" r="6"/><polyline class="t" points="60,56 80,56"/><polyline class="b" points="80,56 82,82"/></svg></div><div class="ex-t"><div class="ex-n">Hip thrust</div><div class="ex-chips"><span class="sets">5 reps</span></div></div></div><div class="ex stack"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><rect class="eq" x="8" y="60" width="22" height="5" rx="1.5"/><polyline class="e" points="14,65 14,84"/><polyline class="e" points="24,65 24,84"/><circle class="hd" cx="18" cy="47" r="6"/><polyline class="b" points="26,54 60,56"/><circle class="eqc" cx="58" cy="50" r="4"/><polyline class="b" points="60,56 98,48"/><polyline class="t" points="60,56 80,56"/><polyline class="b" points="80,56 82,82"/></svg></div><div class="ex-t"><div class="ex-n">Single-leg DB hip thrust</div><div class="ex-chips"><span class="sets">6–8 reps</span></div></div></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="27" cy="54" r="6"/><polyline class="b" points="66,46 36,54"/><polyline class="b" points="38,54 40,72"/><circle class="eqc" cx="40" cy="74" r="7"/><polyline class="t" points="66,46 60,64 60,82"/></svg></div><div class="ex-t"><div class="ex-n">Pause RDLs</div><div class="ex-chips"><span class="sets">3 × 8</span></div><div class="ex-note">Or swap for B-stance RDLs, 3 × 10</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><rect class="eq" x="56" y="64" width="32" height="20" rx="1.5"/><circle class="hd" cx="53" cy="12" r="6"/><polyline class="b" points="52,20 50,42"/><polyline class="b" points="52,24 52,42"/><circle class="eqc" cx="52" cy="45" r="3"/><polyline class="b" points="50,42 42,62 36,82"/><polyline class="t" points="50,42 64,46 64,62"/></svg></div><div class="ex-t"><div class="ex-n">Step-ups</div><div class="ex-chips"><span class="sets">3 × 8</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="pd" points="56,52 74,70"/><polyline class="e" points="66,62 66,84"/><polyline class="e" points="88,84 100,74"/><polyline class="b" points="96,80 64,58"/><circle class="hd" cx="25" cy="30" r="6"/><polyline class="t" points="64,58 32,36"/><polyline class="b" points="36,40 46,44"/></svg></div><div class="ex-t"><div class="ex-n">Back extension</div><div class="ex-chips"><span class="sets">3 × 12</span></div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="10,8 10,84"/><polyline class="e" points="10,80 80,70"/><circle class="hd" cx="50" cy="15" r="6"/><polyline class="b" points="51,23 56,48"/><polyline class="b" points="52,28 34,40"/><polyline class="b" points="56,48 56,66 56,82"/><polyline class="t" points="56,48 80,70"/></svg></div><div class="ex-t"><div class="ex-n">Glute medius kickback</div><div class="ex-chips"><span class="sets">3 × 10</span></div></div></div></div></div><div class="blk"><div class="blk-h"><span class="when w-after">After</span><span class="blk-title">Mobility</span></div><div class="ex-grid"><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="18" cy="78" r="6"/><polyline class="b" points="26,80 58,80"/><polyline class="b" points="58,80 74,58 84,82"/><polyline class="t" points="58,80 64,66 76,60"/><polyline class="b" points="30,80 48,72 68,68"/></svg></div><div class="ex-t"><div class="ex-n">Piriformis stretch</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="64" cy="22" r="6"/><polyline class="b" points="64,30 66,60"/><polyline class="b" points="65,32 76,10"/><polyline class="b" points="66,60 42,60 42,82"/><polyline class="t" points="66,60 80,82"/><polyline class="b" points="80,82 104,82"/></svg></div><div class="ex-t"><div class="ex-n">Hip flexor stretch</div><div class="ex-chips"><span class="k pink">LEFT focus</span></div><div class="ex-note">Left side emphasis</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><circle class="hd" cx="48" cy="26" r="6"/><polyline class="b" points="48,34 54,60"/><polyline class="b" points="50,38 38,62"/><polyline class="b" points="54,60 36,64 32,82"/><polyline class="t" points="54,60 96,82"/></svg></div><div class="ex-t"><div class="ex-n">Adductor stretch</div></div></div><div class="ex"><div class="ex-fig"><svg class="fg" viewBox="0 0 120 90" aria-hidden="true"><line class="g" x1="4" y1="84.5" x2="116" y2="84.5"/><polyline class="e" points="96,34 96,84"/><circle class="hd" cx="18" cy="76" r="6"/><polyline class="b" points="28,80 44,82"/><polyline class="t" points="26,78 60,78"/><polyline class="b" points="60,78 62,54 94,52"/><path class="mv" d="M44 72 L44 60" marker-end="url(#arw)"/></svg></div><div class="ex-t"><div class="ex-n">Breathing work</div><div class="ex-note">90/90 breathing</div></div></div></div></div>
+
+  <div class="card sources" style="margin-top:4px">
+    <h3>Sources</h3>
+    <p class="small" style="margin:0">Written from Xavier's split notes. The drawings are simple diagrams of each movement, not exact form guides. Search the exercise name for a form video before trying something new.</p>
+  </div>
+  <div class="end" style="margin-top:12px">
+    <svg class="heart" width="21" height="18" viewBox="0 0 7 6" shape-rendering="crispEdges"><g fill="#F48FB1"><rect x="1" y="0" width="2" height="1"/><rect x="4" y="0" width="2" height="1"/><rect x="0" y="1" width="7" height="2"/><rect x="1" y="3" width="5" height="1"/><rect x="2" y="4" width="3" height="1"/><rect x="3" y="5" width="1" height="1"/></g></svg>
+    &nbsp;strong hips, happy back!&nbsp;
+    <svg class="heart" width="21" height="18" viewBox="0 0 7 6" shape-rendering="crispEdges"><g fill="#F48FB1"><rect x="1" y="0" width="2" height="1"/><rect x="4" y="0" width="2" height="1"/><rect x="0" y="1" width="7" height="2"/><rect x="1" y="3" width="5" height="1"/><rect x="2" y="4" width="3" height="1"/><rect x="3" y="5" width="1" height="1"/></g></svg>
+  </div>
+</section>
+</body>
+</html>
