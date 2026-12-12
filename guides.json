@@ -1,0 +1,23 @@
+{
+  "site": {
+    "title": "Her Guide Library",
+    "tagline": "little guides, made with love",
+    "from": "Xavier"
+  },
+  "categories": [
+    { "id": "gadgets", "name": "Gadgets & tech", "icon": "speaker" },
+    { "id": "beauty", "name": "Hair & beauty", "icon": "sparkle" }
+  ],
+  "guides": [
+    {
+      "id": "ditoo-pro-user-guide",
+      "title": "Ditoo Pro User Guide",
+      "summary": "Buttons, menus, pairing, alarms, charging and what the crossed-out battery icon means.",
+      "category": "gadgets",
+      "file": "guides/ditoo-pro-user-guide.pdf",
+      "thumb": "thumbs/ditoo-pro-user-guide.png",
+      "pages": 6,
+      "added": "2026-11-27"
+    }
+  ]
+}
