@@ -24,6 +24,11 @@
       "id": "school",
       "name": "School & nursing",
       "icon": "book"
+    },
+    {
+      "id": "home",
+      "name": "Home & cleaning",
+      "icon": "home"
     }
   ],
   "guides": [
@@ -66,6 +71,22 @@
         "pelvic tilt",
         "glutes",
         "core"
+      ]
+    },
+    {
+      "id": "sparkly-sink-guide",
+      "title": "Sparkly Sink Guide",
+      "summary": "Freshen the drain with baking soda, vinegar and hot water, then descale the faucet with a vinegar bag.",
+      "category": "home",
+      "file": "guides/sparkly-sink-guide.pdf",
+      "thumb": "thumbs/sparkly-sink-guide.png",
+      "pages": 3,
+      "added": "2026-12-13",
+      "tags": [
+        "cleaning",
+        "kitchen",
+        "sink",
+        "vinegar"
       ]
     }
   ]
